@@ -1,0 +1,6 @@
+{
+  "name": "Optimizr governance",
+  "description": "Validate pull request metadata and commit subjects with the canonical Optimizr Actions contracts.",
+  "iconName": "octicon shield-check",
+  "categories": ["Continuous integration"]
+}

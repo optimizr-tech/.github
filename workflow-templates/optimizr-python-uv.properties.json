@@ -1,0 +1,7 @@
+{
+  "name": "Optimizr Python / uv CI",
+  "description": "Run canonical uv, Ruff, mypy, pytest and coverage validation.",
+  "iconName": "octicon code-square",
+  "categories": ["Python", "Continuous integration"],
+  "filePatterns": ["^pyproject\\.toml$", "^uv\\.lock$"]
+}

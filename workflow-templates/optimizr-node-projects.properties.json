@@ -1,0 +1,7 @@
+{
+  "name": "Optimizr Node project CI",
+  "description": "Run bounded npm or pnpm package-script validation through the canonical reusable workflow.",
+  "iconName": "octicon package",
+  "categories": ["JavaScript", "TypeScript", "Continuous integration"],
+  "filePatterns": ["^package\\.json$", "(^|/)pnpm-lock\\.yaml$", "(^|/)package-lock\\.json$"]
+}
