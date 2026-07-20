@@ -1,0 +1,7 @@
+{
+  "name": "Optimizr Compose and security CI",
+  "description": "Validate Docker Compose, shell/workflow contracts and portable security policies.",
+  "iconName": "octicon container",
+  "categories": ["Docker", "Continuous integration"],
+  "filePatterns": ["^Dockerfile$", "^docker-compose.*\\.ya?ml$"]
+}

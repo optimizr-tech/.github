@@ -1,0 +1,44 @@
+name: Python CI
+
+on:
+  push:
+    branches: [$default-branch]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/**"
+  pull_request:
+    branches: [$default-branch]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: python-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  python:
+    if: >-
+      !contains(github.event.head_commit.message || '', '[skip-tests]') &&
+      !contains(github.event.pull_request.title || '', '[skip-tests]')
+    uses: optimizr-tech/optimizr-actions/.github/workflows/_python-uv-test.yml@v1
+    with:
+      python_version: "3.14"
+      coverage_min: 90
+      extras: dev
+      ruff_paths: src/ tests/
+      mypy_enabled: true
+      coverage_branch: true
+      pytest_args: -q
+      timeout_minutes: 20
